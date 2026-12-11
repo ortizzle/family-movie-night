@@ -374,6 +374,9 @@ function renderHome(app){
     app.appendChild(qw);
   }
 
+  /* holiday movie season, mid-November to Jan 6 */
+  renderHolidayCard(app);
+
   /* awards season, once it's close enough to matter */
   renderOrtizzleCountdown(app);
 

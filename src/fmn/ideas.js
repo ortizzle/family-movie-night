@@ -126,6 +126,8 @@ var IDEA_CATS = [
    member who has filled in a taste profile */
 function ideaShelves(){
   var out = IDEA_CATS.slice();
+  // in season, the holiday shelf sits right after the shortlist
+  if (inHolidaySeason()) out.splice(1, 0, { id:'holiday', label:'🎄 Holiday' });
   var me = whoAmI();
   var personal = [];
   MEMBERS.forEach(function(m){
@@ -415,6 +417,11 @@ function loadIdeas(force){
                overview:r.overview, cert:r.cert, score:r.score };
     });
     job = saved.length ? enrichFromTmdb(saved) : Promise.resolve([]);
+  } else if (cat.id === 'holiday'){
+    // the whole list, shuffled — it's short, and it's the season's to-do list
+    job = enrichFromTmdb(shuffleWithSeed(HOLIDAY_FILMS, ideas.seed).map(function(f){
+      return { title:f.title, year:f.year, cert:f.cert, overview:f.overview, posterPath:null, score:null };
+    }));
   } else if (cat.id === 'curated'){
     job = enrichFromTmdb(shuffleWithSeed(CURATED.filter(function(c){ return c.kid; }), ideas.seed).slice(0, 12));
   } else if (cat.id === 'talk'){
@@ -430,7 +437,7 @@ function loadIdeas(force){
     // undoing a pass puts the movie straight back on the shelf
     ideas.items = items.slice(0, 30);
     ideas.loading = false;
-    if (!notWatched(ideas.items).length){
+    if (cat.id !== 'holiday' && !notWatched(ideas.items).length){
       ideas.note = (cat.id === 'shortlist')
         ? 'Nothing saved yet — tap any movie idea and choose “Save to our shortlist” to keep it here for later.'
         : 'You’ve seen everything here! Try another shelf or shuffle.';
@@ -716,12 +723,31 @@ function renderIdeas(app){
   // the shortlist is an explicit keep-list: a movie you deliberately saved
   // stays visible even if it's been watched, so rewatches survive
   var visible = (ideas.cat === 'shortlist') ? (ideas.items || []) : notWatched(ideas.items || []);
+  /* holiday classics come back every year, so this shelf keeps titles the
+     family has logged before and ticks off the ones watched this season,
+     sorted to the end. "Not interested" still hides one. */
+  var doneThisSeason = {};
+  if (ideas.cat === 'holiday'){
+    doneThisSeason = holidayWatchedSet();
+    var passedH = {};
+    passedTitles().forEach(function(r){ passedH[normQuote(r.title)] = true; });
+    visible = (ideas.items || []).filter(function(it){ return !passedH[normQuote(it.title)]; });
+    visible.sort(function(a, b){
+      return (doneThisSeason[normQuote(a.title)] ? 1 : 0) - (doneThisSeason[normQuote(b.title)] ? 1 : 0);
+    });
+    var got = visible.filter(function(it){ return doneThisSeason[normQuote(it.title)]; }).length;
+    app.appendChild(el('div','idea-note', got
+      ? got + ' of ' + visible.length + ' watched this season 🎄'
+      : 'Holiday picks for the whole family, from now through Jan 6 🎄'));
+  }
   if (visible.length){
     var grid = el('div','idea-grid');
     visible.forEach(function(it){
-      var card = el('button','idea-card');
+      var watchedNow = !!doneThisSeason[normQuote(it.title)];
+      var card = el('button','idea-card' + (watchedNow ? ' done' : ''));
       card.type = 'button';
       var post = el('div','idea-poster');
+      if (watchedNow) post.appendChild(el('span','idea-watched','✓ Watched'));
       if (it.posterPath){
         var img = document.createElement('img');
         img.alt = ''; img.loading = 'lazy'; img.src = TMDB_IMG + it.posterPath;
@@ -757,9 +783,11 @@ function renderIdeas(app){
     ideas.seed = (ideas.seed + 7) % 997;
     loadIdeas(true);
   });
-  if (ideas.cat !== 'shortlist') app.appendChild(refresh);
+  if (ideas.cat !== 'shortlist' && ideas.cat !== 'holiday') app.appendChild(refresh);
 
   var foot = el('footer');
-  foot.appendChild(el('div', null, 'Tap any poster for the story · already-watched titles are hidden'));
+  foot.appendChild(el('div', null, ideas.cat === 'holiday'
+    ? 'Tap any poster for the story · holiday classics stay on the shelf every year'
+    : 'Tap any poster for the story · already-watched titles are hidden'));
   app.appendChild(foot);
 }

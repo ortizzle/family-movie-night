@@ -378,6 +378,32 @@ html.motion-on .dust{animation:dustdrift 5s steps(3) infinite}
 .ortiz-card .oc-name{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;color:var(--amber)}
 .ortiz-card .oc-sub{font-size:12.5px;font-weight:800;color:var(--dim);margin-top:2px}
 .ortiz-card .oc-go{font-size:21px;font-weight:900;color:var(--amber)}
+
+/* ---- Holiday movie season ---- */
+.holiday-card{
+  display:block;width:100%;margin-top:16px;padding:14px 15px;border-radius:18px;
+  text-align:left;min-height:64px;color:var(--ink);
+  background:linear-gradient(135deg,rgba(168,198,134,.22),rgba(242,112,95,.16));
+  border:2px solid var(--sage);
+}
+.holiday-card .hc-top{display:flex;align-items:center;gap:12px}
+.holiday-card .hc-ico{font-size:27px}
+.holiday-card .hc-body{flex:1;min-width:0}
+.holiday-card .hc-name{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;color:var(--sage)}
+.holiday-card .hc-sub{font-size:12.5px;font-weight:800;color:var(--dim);margin-top:2px}
+.holiday-card .hc-go{font-size:21px;font-weight:900;color:var(--sage)}
+.holiday-card .hc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.holiday-card .hc-chip{
+  font-size:11.5px;font-weight:800;color:var(--cream);background:var(--card);
+  border:1.5px solid var(--line);border-radius:99px;padding:4px 10px;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.holiday-card .hc-line{font-size:12px;font-weight:800;color:var(--dim);margin-top:8px}
+.holiday-card .hc-cta{
+  display:inline-block;margin-top:11px;font-size:12.5px;font-weight:900;color:var(--coral);
+  letter-spacing:.3px;
+}
+.holiday-card:active{border-color:var(--coral)}
 /* the ceremony page rides on the keepsake sheet, so inks are fixed */
 .scrap-page.ortizzle .oz-title{
   font-family:'Baloo 2',sans-serif;font-weight:800;font-size:44px;line-height:1;
@@ -1152,6 +1178,11 @@ html.motion-on .night.landed{transition:border-color .25s ease,box-shadow .25s e
   position:absolute;top:7px;right:7px;background:rgba(24,16,23,.86);color:#FFC94A;
   font-size:11px;font-weight:900;border-radius:99px;padding:3px 8px;z-index:2;
 }
+.idea-watched{
+  position:absolute;top:7px;left:7px;background:rgba(78,122,68,.92);color:#FFEFD9;
+  font-size:10.5px;font-weight:900;border-radius:99px;padding:3px 8px;z-index:2;
+}
+.idea-card.done .idea-poster img{opacity:.55}
 .idea-meta{padding:9px 11px 11px}
 .idea-meta .t{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:14px;line-height:1.2;color:var(--cream)}
 .idea-meta .y{font-size:11px;color:var(--dim);font-weight:800;margin-top:3px;letter-spacing:.5px}
@@ -1473,6 +1504,7 @@ footer{
 <script src="fmn/games.js?v=31"></script>
 <script src="fmn/home.js?v=31"></script>
 <script src="fmn/ideas.js?v=31"></script>
+<script src="fmn/holiday.js?v=31"></script>
 <script src="fmn/vote.js?v=31"></script>
 <script src="fmn/awards.js?v=31"></script>
 <script src="fmn/stats.js?v=31"></script>

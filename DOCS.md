@@ -51,6 +51,7 @@ load order.
 | `src/fmn/games.js` | Trivia banks and game engines |
 | `src/fmn/home.js` | Header, projector screen, Coming Attractions, night cards |
 | `src/fmn/ideas.js` | Idea shelves, recommendations, shortlist, idea detail |
+| `src/fmn/holiday.js` | Holiday movie season: the holiday list, the 🎄 Ideas shelf, the Nights-tab season card |
 | `src/fmn/vote.js` | "Can't decide? Put it to a vote" |
 | `src/fmn/awards.js` | The Ortizzle — year-end awards and the countdown |
 | `src/fmn/stats.js` | Stats tab and the game hub |
@@ -260,6 +261,15 @@ so claiming out of order never skips anybody. The marquee, Coming Attractions,
 the Settings badge, and the add-night picker all read from this one projection,
 because when they each computed their own answer they disagreed.
 
+**Holiday season is a view, not a record type.** From Nov 15 to Jan 6 the
+Ideas tab gets a 🎄 Holiday shelf and the Nights tab a season card. A night
+counts as a holiday movie when its title is on `HOLIDAY_FILMS` (matched through
+`normQuote`); nothing new is stored or synced, and the rotation and stats are
+untouched. Unlike every other shelf, the holiday shelf never hides a title the
+family has logged before, because holiday films get rewatched every year. It
+ticks off what's been watched *this* season instead. "Not interested" still
+hides one.
+
 **Bonus nights are invisible to the rotation.** A night flagged `bonus: true`
 is a real movie night — card, reactions, scrapbook, stats, Ortizzle — but
 every function that decides whose turn it is runs its input through
@@ -428,6 +438,7 @@ mistake would hide.
 
 ## Version history
 
+- **v3.11** — holiday movie season: a 🎄 Holiday shelf on Ideas and a season card on Nights, Nov 15 to Jan 6
 - **v3.10** — an automatic dated copy in Google Drive (Ortiz App Backups › Family Movie Night), offered on Chris's and Kat's phones
 - **v3.9** — the app briefs Claude on films newer than it, so new releases get packs
 - **v3.8** — Claude can say it doesn't know a film, instead of failing as bad JSON

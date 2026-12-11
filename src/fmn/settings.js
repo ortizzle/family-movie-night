@@ -687,7 +687,7 @@ function renderSettings(app){
   }
 
   var foot = el('footer');
-  foot.appendChild(el('div', null, 'Family Movie Night · Ortiz Family · v3.10'));
+  foot.appendChild(el('div', null, 'Family Movie Night · Ortiz Family · v3.11'));
   app.appendChild(foot);
 }
 
